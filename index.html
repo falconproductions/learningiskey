@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unorthodox Ways to Improve English Listening Skills</title>
+    <meta name="description" content="Discover innovative and engaging methods to enhance your English listening comprehension, speaking fluency, and memory retention through interactive activities and proven techniques.">
+    <meta name="keywords" content="English learning, listening skills, language learning, educational website">
+    <meta name="author" content="Sofiane Lamraoui and Manus AI">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Times:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { 
+            font-family: 'Inter', system-ui, sans-serif; 
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, h4, h5, h6 { 
+            font-family: 'Times', Times, serif; 
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1f2937 0%, #374151 100%);
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+        .navigation-bar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e5e7eb;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #f3f4f6;
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        .activity-number {
+            background: #1f2937;
+            color: white;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+        .step-item {
+            background: #f8fafc;
+            border-left: 4px solid #64748b;
+            padding: 1rem;
+            border-radius: 0 6px 6px 0;
+            transition: background-color 0.3s ease;
+        }
+        .step-item:hover {
+            background: #f1f5f9;
+        }
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        .expandable-content.expanded {
+            max-height: 2000px;
+        }
+        .btn-primary {
+            background: #1f2937;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            background: #374151;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        .btn-ghost {
+            background: transparent;
+            border: none;
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-ghost:hover {
+            background: #f3f4f6;
+        }
+        .nav-link {
+            color: #374151;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            background: #f3f4f6;
+            color: #1f2937;
+        }
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 5rem;
+        }
+        .footer-section {
+            background: #1f2937;
+            color: white;
+            padding: 3rem 0;
+            text-center;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .badge-secondary {
+            background: #e2e8f0;
+            color: #475569;
+        }
+        .badge-outline {
+            border: 1px solid #d1d5db;
+            color: #374151;
+        }
+        .section-divider {
+            border-top: 2px solid #e5e7eb;
+            margin: 3rem auto;
+            width: 6rem;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Scroll Progress Indicator -->
+    <div id="scrollProgress" class="scroll-indicator" style="width: 0%;"></div>
+
+    <!-- Navigation -->
+    <nav class="navigation-bar">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <h2 class="text-xl font-bold text-gray-900">English Listening Skills</h2>
+                <div class="hidden md:flex space-x-2">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#objective" class="nav-link">Objective</a>
+                    <a href="#activities" class="nav-link">Activities</a>
+                    <a href="#reflection" class="nav-link">Reflection</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 gradient-text">
+                    Unorthodox Ways to Improve English Listening Skills
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-600 mb-8 leading-relaxed">
+                    Discover innovative and engaging methods to enhance your English listening comprehension, 
+                    speaking fluency, and memory retention through interactive activities and proven techniques.
+                </p>
+                <div class="mb-8 max-w-2xl mx-auto">
+                    <img 
+                        src="listening_skills_hero.png" 
+                        alt="English Listening Skills Improvement" 
+                        class="w-full h-auto rounded-lg shadow-lg"
+                        style="border-radius: 12px;"
+                    />
+                </div>
+                <button onclick="scrollToSection('objective')" class="btn-primary text-lg">
+                    Start Learning 
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Objective Section -->
+    <section id="objective" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="flex justify-center mb-6">
+                    <i data-lucide="target" class="w-12 h-12 text-gray-900"></i>
+                </div>
+                <h2 class="text-4xl font-bold mb-8 text-gray-900">Learning Objective</h2>
+                <div class="card p-8">
+                    <p class="text-2xl mb-6 font-semibold text-gray-800">
+                        "Today, we'll explore innovative methods to boost your listening comprehension, 
+                        speaking confidence, and memory retention!"
+                    </p>
+                    <div class="grid md:grid-cols-3 gap-6 mt-8">
+                        <div class="text-center">
+                            <i data-lucide="headphones" class="w-8 h-8 mx-auto mb-3 text-gray-600"></i>
+                            <h3 class="font-semibold mb-2 text-gray-900">Enhanced Listening</h3>
+                            <p class="text-gray-600">Develop acute auditory discrimination and comprehension skills</p>
+                        </div>
+                        <div class="text-center">
+                            <i data-lucide="message-circle" class="w-8 h-8 mx-auto mb-3 text-gray-600"></i>
+                            <h3 class="font-semibold mb-2 text-gray-900">Improved Speaking</h3>
+                            <p class="text-gray-600">Build confidence and fluency in verbal communication</p>
+                        </div>
+                        <div class="text-center">
+                            <i data-lucide="brain" class="w-8 h-8 mx-auto mb-3 text-gray-600"></i>
+                            <h3 class="font-semibold mb-2 text-gray-900">Stronger Memory</h3>
+                            <p class="text-gray-600">Create lasting neural pathways for language retention</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Activities Section -->
+    <section id="activities" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold mb-4 text-gray-900">Interactive Learning Activities</h2>
+                    <p class="text-xl text-gray-600">
+                        Four comprehensive activities designed to transform your English listening experience
+                    </p>
+                </div>
+
+                <!-- Activity 1: Self-Diagnosis -->
+                <div class="card p-8 mb-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="activity-number">1</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900">Self-Diagnosis: Audio Comprehension Assessment</h3>
+                                <p class="text-gray-600 mt-2 text-lg">
+                                    Identify your listening strengths and areas for improvement through structured audio analysis
+                                </p>
+                            </div>
+                        </div>
+                        <button class="btn-ghost" onclick="toggleActivity('activity1')">
+                            <i data-lucide="chevron-down" class="w-6 h-6" id="activity1-icon"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-4 gap-4 mb-6">
+                        <div class="step-item">
+                            <h4 class="font-semibold mb-2">Step 1: Initial Listen</h4>
+                            <p class="text-sm">Listen to audio without subtitles</p>
+                        </div>
+                        <div class="step-item">
+                            <h4 class="font-semibold mb-2">Step 2: Document</h4>
+                            <p class="text-sm">Write down words/phrases you catch</p>
+                        </div>
+                        <div class="step-item">
+                            <h4 class="font-semibold mb-2">Step 3: Verify</h4>
+                            <p class="text-sm">Watch again with subtitles</p>
+                        </div>
+                        <div class="step-item">
+                            <h4 class="font-semibold mb-2">Step 4: Practice</h4>
+                            <p class="text-sm">Speak aloud the corrected sentences</p>
+                        </div>
+                    </div>
+                    
+                    <div id="activity1" class="expandable-content">
+                        <hr class="border-gray-200 my-6">
+                        <h4 class="text-xl font-semibold mb-4">Detailed Instructions & Benefits</h4>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h5 class="font-semibold mb-3 text-lg">How to Execute:</h5>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex items-start space-x-2">
+                                        <i data-lucide="check-circle" class="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0"></i>
+                                        <span>Choose audio content slightly above your current level (news clips, podcasts, or educational videos)</span>
+                                    </li>
+                                    <li class="flex items-start space-x-2">
+                                        <i data-lucide="check-circle" class="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0"></i>
+                                        <span>Create a quiet environment free from distractions</span>
+                                    </li>
+                                    <li class="flex items-start space-x-2">
+                                        <i data-lucide="check-circle" class="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0"></i>
+                                        <span>Use a notebook to jot down every word or phrase you recognize</span>
+                                    </li>
+                                    <li class="flex items-start space-x-2">
+                                        <i data-lucide="check-circle" class="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0"></i>
+                                        <span>Compare your notes with the actual transcript and identify gaps</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h5 class="font-semibold mb-3 text-lg">Learning Benefits:</h5>
+                                <div class="space-y-3">
+                                    <div class="badge-outline p-3 text-left border rounded-lg">
+                                        <strong>Metacognitive Awareness:</strong> Develops self-awareness of listening strengths and weaknesses
+                                    </div>
+                                    <div class="badge-outline p-3 text-left border rounded-lg">
+                                        <strong>Active Listening:</strong> Transforms passive consumption into engaged comprehension
+                                    </div>
+                                    <div class="badge-outline p-3 text-left border rounded-lg">
+                                        <strong>Error Analysis:</strong> Identifies specific phonetic challenges
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                            <h5 class="font-semibold mb-2">Pro Tip:</h5>
+                            <p class="text-gray-700">
+                                Start with 2-3 minute audio clips and gradually increase duration as your skills improve. 
+                                Keep a progress journal to track your improvement over time.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity 2: Roleplay Practice -->
+                <div class="card p-8 mb-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="activity-number">2</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900">Roleplay Practice: Interactive Communication</h3>
+                                <p class="text-gray-600 mt-2 text-lg">
+                                    Build confidence through realistic conversation scenarios and partner interaction
+                                </p>
+                            </div>
+                        </div>
+                        <button class="btn-ghost" onclick="toggleActivity('activity2')">
+                            <i data-lucide="chevron-down" class="w-6 h-6" id="activity2-icon"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div style="border-radius: 12px; overflow: hidden;">
+                            <img 
+                                src="conversation_practice.jpg" 
+                                alt="English Conversation Practice" 
+                                class="w-full h-48 object-cover"
+                            />
+                        </div>
+                        <div class="space-y-4">
+                            <h4 class="font-semibold text-lg">Common Scenarios:</h4>
+                            <div class="grid grid-cols-2 gap-2">
+                                <span class="badge badge-secondary">Ordering Coffee</span>
+                                <span class="badge badge-secondary">Asking Directions</span>
+                                <span class="badge badge-secondary">Job Interviews</span>
+                                <span class="badge badge-secondary">Shopping</span>
+                                <span class="badge badge-secondary">Making Appointments</span>
+                                <span class="badge badge-secondary">Travel Situations</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="activity2" class="expandable-content">
+                        <hr class="border-gray-200 my-6">
+                        <h4 class="text-xl font-semibold mb-4">Comprehensive Roleplay Guide</h4>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h5 class="font-semibold mb-3 text-lg">Implementation Strategy:</h5>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex items-start space-x-2">
+                                        <i data-lucide="users" class="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0"></i>
+                                        <span>Partner with someone at a similar or slightly higher level</span>
+                                    </li>
+                                    <li class="flex items-start space-x-2">
+                                        <i data-lucide="play" class="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0"></i>
+                                        <span>Start with scripted dialogues, then progress to improvisation</span>
+                                    </li>
+                                    <li class="flex items-start space-x-2">
+                                        <i data-lucide="volume-2" class="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0"></i>
+                                        <span>Record sessions to analyze pronunciation and fluency</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h5 class="font-semibold mb-3 text-lg">Scenario Examples:</h5>
+                                <div class="space-y-4">
+                                    <div class="p-4 border-l-4 border-gray-400 bg-gray-50 rounded-r-lg">
+                                        <h6 class="font-semibold">Coffee Shop</h6>
+                                        <p class="text-sm text-gray-600 mt-1">
+                                            Practice ordering drinks, asking about ingredients, and engaging in small talk
+                                        </p>
+                                    </div>
+                                    <div class="p-4 border-l-4 border-gray-400 bg-gray-50 rounded-r-lg">
+                                        <h6 class="font-semibold">Job Interview</h6>
+                                        <p class="text-sm text-gray-600 mt-1">
+                                            Develop skills for professional communication and answering questions
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                            <h5 class="font-semibold mb-2">Advanced Technique:</h5>
+                            <p class="text-gray-700">
+                                Introduce unexpected elements to scenarios (e.g., the coffee machine is broken) 
+                                to build adaptability and real-world communication skills.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity 3: Linguistic Tools -->
+                <div class="card p-8 mb-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="activity-number">3</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900">Linguistic Tools: Sound Discrimination & Prosody</h3>
+                                <p class="text-gray-600 mt-2 text-lg">
+                                    Master the subtle sounds and rhythms that distinguish native-like comprehension
+                                </p>
+                            </div>
+                        </div>
+                        <button class="btn-ghost" onclick="toggleActivity('activity3')">
+                            <i data-lucide="chevron-down" class="w-6 h-6" id="activity3-icon"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h4 class="font-semibold text-lg mb-3">Minimal Pairs</h4>
+                            <p class="text-gray-600 mb-3">
+                                Sharpen your sound discrimination with word pairs that differ by only one phoneme
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 text-sm">
+                                <div class="p-2 bg-gray-100 rounded">ship / sheep</div>
+                                <div class="p-2 bg-gray-100 rounded">bit / beat</div>
+                                <div class="p-2 bg-gray-100 rounded">cat / cut</div>
+                                <div class="p-2 bg-gray-100 rounded">pen / pan</div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg mb-3">Prosody Practice</h4>
+                            <p class="text-gray-600 mb-3">
+                                Master stress and intonation patterns that change meaning and convey emotion
+                            </p>
+                            <div class="space-y-2 text-sm">
+                                <div class="p-2 bg-gray-100 rounded">Word stress: REcord vs reCORD</div>
+                                <div class="p-2 bg-gray-100 rounded">Sentence stress: I LOVE pizza vs I love PIZZA</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="activity3" class="expandable-content">
+                        <hr class="border-gray-200 my-6">
+                        <h4 class="text-xl font-semibold mb-4">Advanced Linguistic Training</h4>
+                        
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="p-4 border rounded-lg">
+                                <h6 class="font-semibold mb-2">Vowel Discrimination</h6>
+                                <ul class="text-sm space-y-1 text-gray-600">
+                                    <li>sit / set / sat</li>
+                                    <li>full / fool / fall</li>
+                                    <li>cut / cart / caught</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 border rounded-lg">
+                                <h6 class="font-semibold mb-2">Consonant Challenges</h6>
+                                <ul class="text-sm space-y-1 text-gray-600">
+                                    <li>think / sink</li>
+                                    <li>very / berry</li>
+                                    <li>light / right</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 border rounded-lg">
+                                <h6 class="font-semibold mb-2">Final Sound Focus</h6>
+                                <ul class="text-sm space-y-1 text-gray-600">
+                                    <li>back / bag</li>
+                                    <li>rice / rise</li>
+                                    <li>hit / hid</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-green-50 rounded-lg">
+                            <h5 class="font-semibold mb-2">Practice Methodology:</h5>
+                            <p class="text-gray-700">
+                                Use online pronunciation tools, record yourself, and compare with native speakers. 
+                                Practice 10-15 minutes daily focusing on one specific sound pattern.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity 4: Kinesthetic Encoding -->
+                <div class="card p-8 mb-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="activity-number">4</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900">Kinesthetic Encoding: Movement-Based Learning</h3>
+                                <p class="text-gray-600 mt-2 text-lg">
+                                    Create powerful memory connections through physical movement and multi-sensory engagement
+                                </p>
+                            </div>
+                        </div>
+                        <button class="btn-ghost" onclick="toggleActivity('activity4')">
+                            <i data-lucide="chevron-down" class="w-6 h-6" id="activity4-icon"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div style="border-radius: 12px; overflow: hidden;">
+                            <img 
+                                src="language_activities.jpg" 
+                                alt="Language Learning Activities" 
+                                class="w-full h-48 object-cover"
+                            />
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg mb-3">The Science Behind Movement</h4>
+                            <p class="text-gray-600 mb-4">
+                                Research shows that combining physical movement with language learning creates 
+                                stronger neural pathways and improves long-term retention by up to 90%.
+                            </p>
+                            <div class="flex items-center space-x-2 text-lg font-semibold text-green-600">
+                                <i data-lucide="zap" class="w-6 h-6"></i>
+                                <span>Move + Listen + Speak = Stronger Memory</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="activity4" class="expandable-content">
+                        <hr class="border-gray-200 my-6">
+                        <h4 class="text-xl font-semibold mb-4">Comprehensive Kinesthetic Learning System</h4>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h5 class="font-semibold mb-3 text-lg">Movement Categories:</h5>
+                                <div class="space-y-3">
+                                    <div class="p-3 border rounded-lg">
+                                        <h6 class="font-semibold">Gesture-Based Learning</h6>
+                                        <p class="text-sm text-gray-600 mt-1">
+                                            Associate specific hand movements with vocabulary words
+                                        </p>
+                                    </div>
+                                    <div class="p-3 border rounded-lg">
+                                        <h6 class="font-semibold">Spatial Movement</h6>
+                                        <p class="text-sm text-gray-600 mt-1">
+                                            Use room navigation to represent sentence structure
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h5 class="font-semibold mb-3 text-lg">Practical Applications:</h5>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex items-start space-x-2">
+                                        <i data-lucide="brain" class="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0"></i>
+                                        <span>Create unique gestures for challenging vocabulary</span>
+                                    </li>
+                                    <li class="flex items-start space-x-2">
+                                        <i data-lucide="target" class="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0"></i>
+                                        <span>Use body positioning for grammatical relationships</span>
+                                    </li>
+                                    <li class="flex items-start space-x-2">
+                                        <i data-lucide="zap" class="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0"></i>
+                                        <span>Walk while listening to enhance focus</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-purple-50 rounded-lg">
+                            <h5 class="font-semibold mb-2">Implementation Strategy:</h5>
+                            <p class="text-gray-700">
+                                Start with 5-10 new words per session. Create distinctive movements, 
+                                practice 3-5 times, then test retention after 24 hours.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Reflection Section -->
+    <section id="reflection" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="flex justify-center mb-6">
+                    <i data-lucide="brain" class="w-12 h-12 text-gray-900"></i>
+                </div>
+                <h2 class="text-4xl font-bold mb-8 text-gray-900">Final Reflection & Assessment</h2>
+                <div class="card p-8">
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-4">Self-Assessment Questions</h3>
+                            <div class="grid md:grid-cols-2 gap-6 text-left">
+                                <div class="space-y-4">
+                                    <div class="p-4 bg-blue-50 rounded-lg">
+                                        <h4 class="font-semibold mb-2">Which method helped you the most?</h4>
+                                        <p class="text-gray-600 text-sm">
+                                            Reflect on which activity provided the greatest improvement in your listening comprehension.
+                                        </p>
+                                    </div>
+                                    <div class="p-4 bg-blue-50 rounded-lg">
+                                        <h4 class="font-semibold mb-2">Which technique will you keep using?</h4>
+                                        <p class="text-gray-600 text-sm">
+                                            Identify the most practical methods for your learning style and schedule.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="p-4 bg-blue-50 rounded-lg">
+                                        <h4 class="font-semibold mb-2">What challenges did you encounter?</h4>
+                                        <p class="text-gray-600 text-sm">
+                                            Acknowledge difficulties and brainstorm solutions for improvement.
+                                        </p>
+                                    </div>
+                                    <div class="p-4 bg-blue-50 rounded-lg">
+                                        <h4 class="font-semibold mb-2">How will you measure progress?</h4>
+                                        <p class="text-gray-600 text-sm">
+                                            Establish concrete metrics for tracking improvement and growth.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <hr class="border-gray-200 my-6">
+                        
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-4">Next Steps for Continued Growth</h3>
+                            <div class="grid md:grid-cols-3 gap-4 text-left">
+                                <div class="p-4 border rounded-lg">
+                                    <h4 class="font-semibold mb-2">Daily Practice</h4>
+                                    <p class="text-sm text-gray-600">
+                                        Commit to 15-30 minutes of focused listening practice daily.
+                                    </p>
+                                </div>
+                                <div class="p-4 border rounded-lg">
+                                    <h4 class="font-semibold mb-2">Progressive Challenge</h4>
+                                    <p class="text-sm text-gray-600">
+                                        Gradually increase difficulty with more complex content.
+                                    </p>
+                                </div>
+                                <div class="p-4 border rounded-lg">
+                                    <h4 class="font-semibold mb-2">Community Engagement</h4>
+                                    <p class="text-sm text-gray-600">
+                                        Join conversation groups for real-world practice.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h3 class="text-2xl font-semibold mb-4">Transform Your English Listening Journey</h3>
+                <p class="text-lg mb-6 text-gray-300">
+                    These unorthodox methods represent a comprehensive approach to language learning that goes beyond 
+                    traditional classroom techniques. By combining self-diagnosis, interactive roleplay, linguistic precision, 
+                    and kinesthetic encoding, you're building a robust foundation for lifelong English proficiency.
+                </p>
+                <div class="border-t border-gray-600 pt-6 mt-8">
+                    <p class="text-lg font-semibold">
+                        Developed by Sofiane Lamraoui and Manus AI
+                    </p>
+                    <p class="text-gray-400 mt-2">
+                        Empowering language learners through innovative, research-backed methodologies
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling and UI interactions
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Toggle expandable activities
+        function toggleActivity(activityId) {
+            const content = document.getElementById(activityId);
+            const icon = document.getElementById(activityId + '-icon');
+            
+            if (content.classList.contains('expanded')) {
+                content.classList.remove('expanded');
+                icon.setAttribute('data-lucide', 'chevron-down');
+            } else {
+                // Close all other activities
+                document.querySelectorAll('.expandable-content').forEach(el => {
+                    el.classList.remove('expanded');
+                });
+                document.querySelectorAll('[id$="-icon"]').forEach(el => {
+                    el.setAttribute('data-lucide', 'chevron-down');
+                });
+                
+                // Open this activity
+                content.classList.add('expanded');
+                icon.setAttribute('data-lucide', 'chevron-up');
+            }
+            
+            // Refresh lucide icons
+            lucide.createIcons();
+        }
+
+        // Scroll progress indicator
+        function updateScrollProgress() {
+            const scrollProgress = document.getElementById('scrollProgress');
+            const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const currentScroll = window.pageYOffset;
+            const progress = (currentScroll / totalScroll) * 100;
+            scrollProgress.style.width = progress + '%';
+        }
+
+        // Initialize
+        window.addEventListener('scroll', updateScrollProgress);
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
